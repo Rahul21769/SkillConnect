@@ -1,7 +1,7 @@
 import express from "express";
 import driver from "./config/db.js";
 import cors from "cors";
-import graphRoutes from "./routes/temp.js";
+import graphRoutes from "./routes/graphRoutes.js";
 
 const app = express();
 app.use(cors());
