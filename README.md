@@ -103,4 +103,4 @@ Rahul Sakaria
 
 ### Graph Connection
 
-![Graph](screenshots/GraphConnections.png)
+![Graph](screenshots/GraphConnections.PNG)
