@@ -14,7 +14,8 @@ Backend:
 - Express.js
 
 Database:
-- MongoDB
+- CognoDB (Graph Database)
+- Neo4j Driver
 
 ## Features
 
@@ -53,8 +54,53 @@ Environment Variables
 
 Create .env file inside server folder:
 
-MONGO_URI=your_mongodb_connection_string
+DB_URI=bolt+s://<your-instance>.databases.cognodb.com
+DB_USERNAME=cognodb
+DB_PASSWORD=your_password
 PORT=5000
 Author
 
 Rahul Sakaria
+
+## Graph Data Model
+
+```text
+(User)
+  │
+  ├── HAS_SKILL ─────► (Skill)
+  │
+  ├── WORKED_ON ─────► (Project)
+  │                        │
+  │                        └── USES ─────► (Skill)
+  │
+  └── WORKS_AT ──────► (Company)
+```
+
+### Node Types
+
+- User
+- Skill
+- Project
+- Company
+
+### Relationships
+
+- User → HAS_SKILL → Skill
+- User → WORKED_ON → Project
+- User → WORKS_AT → Company
+- Project → USES → Skill
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/Dashboard.png)
+
+### Users
+
+![Users](screenshots/User.png)
+
+
+### Graph Connection
+
+![Graph](screenshots/GraphConnections.png)
